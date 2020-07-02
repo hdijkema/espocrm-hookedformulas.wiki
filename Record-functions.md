@@ -47,7 +47,9 @@ $ids = Record\FindMany('Store', 'name', 'asc', 'code=', '30', 'limit by', 10);
 
 ROW is an ARRAY of Attributes, as represented by ATTRIBUTES_TO_FETCH.
 
-Note! CONDITION_KEY == 'limit by', VALUE = MAX_RECORDS will limit the results to MAX_RECORDS.
+Note: 
+* CONDITION_KEY == 'limit by', VALUE = MAX_RECORDS will limit the results to MAX_RECORDS.
+* CONDITION_KEY == 'use filter', VALUE = FILTER will use the given filter instead of condition keys, see [Record\FindRelatedMany documentation of EspoCRM for FILTER](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany). 
 
 Returns an array of rows. See also the more convenient function [Record\FetchManyHash](#n4).
 
