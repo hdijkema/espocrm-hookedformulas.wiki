@@ -2,4 +2,5 @@ This page provides information about the additional functions that the espocrm-h
 
 See [EspoCRM formulas](https://docs.espocrm.com/administration/formula/) for more information about the standard functions of EspoCRM.
 
+* [Functions on the main level](FunctionsMain)
 
