@@ -1,5 +1,3 @@
-# Array functions
-
 ### Array\Set
 
 `NEW-ARRAY = Array\Set(ARRAY, INDEX, VALUE)`
