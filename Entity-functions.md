@@ -57,13 +57,13 @@ while($i < $n,
 
 ### Entity\GetRelated
 
-`LIST-OF-ENTITY = Entity\GetRelated(ENTITY-TYPE, LINK, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
+`LIST-OF-ENTITY = Entity\GetRelated(ENTITY, LINK, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
 
 Example:
 
 ```javascript
 logAdd(log, 'info', 'Contact ', name, ' has following stores');
-$stores = Entity\GetRelated('Contact', 'accounts', 10000, 'lastName', 'asc', 'accountType=', 'store');
+$stores = Entity\GetRelated(Entity\this(), 'accounts', 10000, 'lastName', 'asc', 'accountType=', 'store');
 $n = array\length($stores);
 $i = 0;
 while($i < $n,
