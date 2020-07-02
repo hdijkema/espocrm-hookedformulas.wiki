@@ -65,7 +65,7 @@ while($i < $n,
 );
 ```
 
-<a name="n3"></a>
+<a name="n4"></a>
 ### Record\FetchManyHash
 
 `ARRAY OF HASHROW = Record\FetchMany(ENTITY_TYPE, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
@@ -92,10 +92,10 @@ while($i < $n,
 );
 ```
 
-<a name="n3"></a>
+<a name="n5"></a>
 ### Record\FetchRelatedMany
 
-`ARRAY OF ROW = Record\FetchMany(ENTITY_TYPE, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
+`ARRAY OF ROW = Record\FetchRelatedMany(ENTITY_TYPE, ID, LINK, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
 
 ROW is an ARRAY of Attributes, as represented by ATTRIBUTES_TO_FETCH.
 
@@ -103,19 +103,45 @@ Note:
 * CONDITION_KEY == 'limit by', VALUE = MAX_RECORDS will limit the results to MAX_RECORDS.
 * CONDITION_KEY == 'use filter', VALUE = FILTER will use the given filter instead of condition keys, see [Record\FindRelatedMany documentation of EspoCRM for FILTER](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany). 
 
-Returns an array of rows. See also the more convenient function [Record\FetchManyHash](#n4).
+Returns an array of rows. See also the more convenient function [Record\FetchRelatedManyHash](#n6).
 
 Example:
 
 ```javascript
-$dt = datetime\yearAdd(datetime\now(), -1);
-$rows = record\fetchmany('Store', 'id, name, code', 'name', 'asc', 'lastMailed<', $dt);
+$rows = record\fetchrelatedmany('Contact', id, 'stores', 'id, name, code', 'name', 'asc', 'code=', '33');
 $n = array\length($rows);
 $i = 0;
 while($i < $n,
   $row = array\at($rows, $i);
-  logAdd(log, 'store: ', array\at($row, 1), ' - code: ', array\at($row, 2));
+  logAdd(log, 'stores for contact with code 33: ', array\at($row, 1), ' - code: ', array\at($row, 2));
   $i = $i +1;
 );
 ```
+
+<a name="n6"></a>
+### Record\FetchRelatedMany
+
+`ARRAY OF HASHROW = Record\FetchRelatedManyHash(ENTITY_TYPE, ID, LINK, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
+
+HASHROW is an HASH of Attributes, as represented by ATTRIBUTES_TO_FETCH.
+
+Note: 
+* CONDITION_KEY == 'limit by', VALUE = MAX_RECORDS will limit the results to MAX_RECORDS.
+* CONDITION_KEY == 'use filter', VALUE = FILTER will use the given filter instead of condition keys, see [Record\FindRelatedMany documentation of EspoCRM for FILTER](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany). 
+
+Returns an array of rows. See also the more convenient function [Record\FetchRelatedManyHash](#n6).
+
+Example:
+
+```javascript
+$rows = record\fetchrelatedmany('Contact', id, 'stores', 'id, name, code', 'name', 'asc', 'code=', '33');
+$n = array\length($rows);
+$i = 0;
+while($i < $n,
+  $row = array\at($rows, $i);
+  logAdd(log, 'stores for contact with code 33: ', hash\get($row, 'name'), ' - code: ', hash\get($row, 'code'));
+  $i = $i +1;
+);
+```
+
 
