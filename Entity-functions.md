@@ -4,7 +4,7 @@ These functions relate to complete entities. Although very convenient to use, th
 
 See also the [Attr](Main-functions#n1) and the [SetAttr](Main-functions#n1) functions in the main section.
 
-### Entity\GetMany
+### Entity\Get
 
 `ENTITY = Entity\Get(ENTITY-TYPE, ID)`
 
@@ -18,6 +18,24 @@ $account = Entity\Get('Account', $account_id);
 setAttr($account, 'lastRead', datetime\now());
 logAdd(log, 'info', 'Account: ', attr($account, 'name'));
 entity\save($account);
+```
+### Entity\Save
+
+`Entity\Save(ENTITY)`
+
+Saves the given entity to the database. Example, see above.
+
+### Entity\This
+
+`ENTITY = Entity\This()`
+
+Returns the current entity for the given formula as a variable.
+
+Example for a formula on entitytype Contact:
+
+```javascript
+$e = entity\this();
+$name = attr($e, 'name');
 ```
 
 ### Entity\GetMany
