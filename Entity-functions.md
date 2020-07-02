@@ -19,7 +19,7 @@ while($i < $n,
 );
 ```
 
-### Entity\FetchMany
+### Entity\GetRelatedMany
 
 `LIST-OF-ENTITY = Entity\GetRelatedMany(ENTITY-TYPE, LINK, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
 
