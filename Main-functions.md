@@ -1,11 +1,11 @@
 # Functions on the main level
 
-[Entity related functions](#n1)
-[Configuration](#n2)
-[Logging](#n3)
-[String shorthands](#n4)
-[Evaluating formulas](#n5)
-[Loops](#n6)
+* [Entity related functions](#n1)
+* [Configuration](#n2)
+* [Logging](#n3)
+* [String shorthands](#n4)
+* [Evaluating formulas](#n5)
+* [Loops](#n6)
 
 <a name="n1"></a>
 ## Entity related functions
