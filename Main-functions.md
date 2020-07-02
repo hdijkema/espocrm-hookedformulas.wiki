@@ -113,5 +113,38 @@ LogAdd(log, 'warning', 'This is the', ' - ', 'warning');
 LogAdd(log, 'error', 'This is the', ' - ', 'error');
 ```
 
+## String shorthands
 
+### StrAdd
+
+`StrAdd(VARIABLE|ATTRIBUTE, STRING-PART1, ...)`
+
+A shorthand for `$var = string\concatenate($var, 'part1, ...);`.
+
+Example:
+
+`StrAdd($var, 'My name is ', name, '!');`
+
+
+## Evaluating formulas 
+
+Fetch pre-configured formula scripts and evaluate them in place. Global scope for the formula in which they are evaluated.
+
+### Exec
+
+`Exec(SCRIPT)`
+
+Runs the given scripts in the current formula context.
+
+Example:
+
+```javascript
+$script = '$i = $i +1;logAdd(log, 'increasing value to ', $i)';
+
+$i = 0;
+(...)
+Exec($script);
+(...)
+Exec($script);
+```
 
