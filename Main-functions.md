@@ -1,9 +1,14 @@
 # Functions on the main level
 
 [Entity related functions](#n1)
+[Configuration](#n2)
+[Logging](#n3)
+[String shorthands](#n4)
+[Evaluating formulas](#n5)
+[Loops](#n6)
 
-## Entity related functions
 <a name="n1"></a>
+## Entity related functions
 
 ### Attr
 
@@ -25,6 +30,7 @@ Example:
 
 `setAttr($entity, 'name', $my_new_name);`
 
+<a name="n2"></a>
 ## Configuration
 
 To use these functions, you need to create an entity 'Config' with at least the following attributes:
@@ -87,6 +93,7 @@ Example:
 
 Clears the global configuration items cache. Call this in the formula of your Config entity, to make sure that if a user manually changes a configuration item value, values are retrieved from the database. Otherwise one could get inconsistent values. 
 
+<a name="n3"></a>
 ## Logging
 
 ### Log
@@ -116,6 +123,7 @@ LogAdd(log, 'warning', 'This is the', ' - ', 'warning');
 LogAdd(log, 'error', 'This is the', ' - ', 'error');
 ```
 
+<a name="n4"></a>
 ## String shorthands
 
 ### StrAdd
@@ -128,7 +136,7 @@ Example:
 
 `StrAdd($var, 'My name is ', name, '!');`
 
-
+<a name="n5"></a>
 ## Evaluating formulas 
 
 Fetch pre-configured formula scripts and evaluate them in place. Global scope for the formula in which they are evaluated.
@@ -151,6 +159,7 @@ Exec($script);
 Exec($script);
 ```
 
+<a name="n6"></a>
 ## Loops
 
 ### While
