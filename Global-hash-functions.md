@@ -9,6 +9,7 @@ Example:
 // For an entity Entity
 
 begin:afterSave
+
   // If we get saved in OtherEntity during the recalculation process, 
   // we don't want to trigger another recalculation
 
