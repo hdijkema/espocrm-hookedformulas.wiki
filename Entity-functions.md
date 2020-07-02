@@ -2,7 +2,7 @@
 
 These functions relate to complete entities. Although very convenient to use, they will generally be much slower than the [record\*](Record%20functions) equivalents. For more information on the EspoCRM record functions these functions are derived from, [see here](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany).
 
-See also the [Attr]( and the SetAttr functions in the main section.
+See also the [Attr](Main-functions#n1) and the [SetAttr](Main-functions#n1) functions in the main section.
 
 ### Entity\GetMany
 
