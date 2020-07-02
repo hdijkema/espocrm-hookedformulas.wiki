@@ -2,7 +2,7 @@
 
 `Global\Set(KEY, VALUE)`
 
-Stores the value globally. This can e.g. be used when a recalculation is triggered during 'afterSave' and we don't want to get into an endless save loop.
+Stores the value globally for the given Formula Session. This is no permanent store! This can e.g. be used when a recalculation is triggered during 'afterSave' and we don't want to get into an endless save loop.
 
 Example:
 ```javascript
@@ -14,7 +14,7 @@ begin:afterSave
   // we don't want to trigger another recalculation
 
   $key = string\concatenate('my-entity-guard-', id);
-  ifThenElse(Global\IsSet($key),
+  ifThenElse(Global\Isset($key),
      log('info', 'prevent recursion');
      ,
      Global\Set($key, true);
@@ -24,3 +24,25 @@ begin:afterSave
  
 end:afterSave
 ```
+
+### Global\Get
+
+`VALUE = Global\Get(KEY)`
+
+Gets a previously stored value. 
+
+### Global\Isset
+
+`BOOL = Global\Isset(KEY)`
+
+Returns true if the key was set.
+
+### Global\Unset
+
+`Global\Usset(KEY)`
+
+Clears the key in the global store.
+
+
+
+
