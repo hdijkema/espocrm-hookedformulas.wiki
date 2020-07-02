@@ -10,3 +10,66 @@ An attribute value of a fetched entity. Example:
 
   `$value = attr($entity, 'name');`
 
+## Configuration
+
+To use these functions, you need to create an entity 'Config' with at least the following attributes:
+
+* name
+* type: enum of [ 'int', 'real', 'string', 'doc', 'script' ]
+* valueInt: integer
+* valueReal: floating point
+* valueString: varchar
+* valueDoc: file
+* valueScript: script (custom type provided by the [Scripts module](https://github.com/hdijkema/espocrm-scripts)). If you don't use the Scripts module, just choose varchar. 
+
+You can use these functions to fetch/store/increase configuration items of a given name. The configuration items are cached during a given Formula session. So if you trigger the recalculation of a lot of records from within your formula, these configuration items are not read from the database for each formula for the related records that is calculated. 
+
+Also create a formula on this entity that clears the config cache (see below).
+
+### ConfigGet
+
+`VALUE = ConfigGet(NAME)`
+
+Fetches the VALUE of the configuration item given by NAME. Throws an error if the configuration item NAME does not exist. 
+
+Example:
+
+`$default_email = ConfigGet('default-mail-address');`
+
+### ConfigSet
+
+`ConfigSet(NAME, VALUE)`
+
+Updates the VALUE of the configuration item given by NAME. Throws an error if the configuration item NAME does not exist.
+
+Example:
+
+`ConfigSet('default-mail-address', 'new@example.com');`
+
+### ConfigInc
+
+`NEXT_INCREMENT = ConfigInc(NAME)`
+
+Increases the VALUE of the `integer` configuration item given by NAME with `1`. Throws an error if the configuration item NAME does not exist, or not of type `integer`.
+
+Example:
+
+`memberNumber = ConfigInc('contact-number-for-new-members');`
+
+### ConfigExists
+
+`BOOL = ConfigExists(NAME)`
+
+Checks if the configuration item given by NAME exists.
+
+Example:
+
+`ifThenElse(configExists('my-config-item'), $e = configGet('my-config-item');, $e = 'not-set';);`
+
+### ConfigClearCache
+
+`ConfigClearCache()`
+
+Clears the global configuration items cache. Call this in the formula of your Config entity, to make sure that if a user manually changes a configuration item value, values are retrieved from the database. Otherwise one could get inconsistent values. 
+
+
