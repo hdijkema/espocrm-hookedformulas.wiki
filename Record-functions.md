@@ -119,7 +119,7 @@ while($i < $n,
 ```
 
 <a name="n6"></a>
-### Record\FetchRelatedMany
+### Record\FetchRelatedManyHash
 
 `ARRAY OF HASHROW = Record\FetchRelatedManyHash(ENTITY_TYPE, ID, LINK, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
 
