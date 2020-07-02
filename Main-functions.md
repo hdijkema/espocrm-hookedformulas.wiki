@@ -1,5 +1,7 @@
 # Functions on the main level
 
+[Entity related functions](#)
+
 ## Entity related functions
 
 ### Attr
