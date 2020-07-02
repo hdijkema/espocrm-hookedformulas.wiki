@@ -1,14 +1,26 @@
-## Functions on the main level
+# Functions on the main level
+
+## Entity related functions
 
 ### Attr
 
-Like `entity\attribute', but works on a fetched entity.
+Like [`entity\attribute'](https://docs.espocrm.com/administration/formula/#entityattribute), but works on a fetched entity.
 
   `VALUE = attr(ENTITY, ATTRIBUTE)`
 
 An attribute value of a fetched entity. Example:
 
   `$value = attr($entity, 'name');`
+
+### SetAttr
+
+Like [`entity\setAttribute`](https://docs.espocrm.com/administration/formula/#entitysetattribute), but works on a fetched entity.
+
+`setAttr(ENTITY, ATTRIBUTE, VALUE);`
+
+Example:
+
+`setAttr($entity, 'name', $my_new_name);`
 
 ## Configuration
 
