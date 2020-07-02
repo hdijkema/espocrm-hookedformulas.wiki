@@ -1,6 +1,6 @@
 ## Functions on the main level
 
-**Attr**
+### Attr
 
 Like `entity\attribute', but works on a fetched entity.
 
