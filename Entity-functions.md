@@ -2,6 +2,24 @@
 
 These functions relate to complete entities. Although very convenient to use, they will generally be much slower than the [record\*](Record%20functions) equivalents. For more information on the EspoCRM record functions these functions are derived from, [see here](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany).
 
+See also the [Attr]( and the SetAttr functions in the main section.
+
+### Entity\GetMany
+
+`ENTITY = Entity\Get(ENTITY-TYPE, ID)`
+
+Returns the entity of type 'entity-type' for the given id, or null if non existent.
+
+Example:
+
+```javascript
+$account_id = account.id;
+$account = Entity\Get('Account', $account_id);
+setAttr($account, 'lastRead', datetime\now());
+logAdd(log, 'info', 'Account: ', attr($account, 'name'));
+entity\save($account);
+```
+
 ### Entity\GetMany
 
 `LIST-OF-ENTITY = Entity\GetMany(ENTITY-TYPE, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
@@ -36,3 +54,5 @@ while($i < $n,
   $i = $i + 1;
 );
 ```
+
+
