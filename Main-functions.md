@@ -4,7 +4,7 @@
 
 ### Attr
 
-Like [`entity\attribute'](https://docs.espocrm.com/administration/formula/#entityattribute), but works on a fetched entity.
+Like [entity\attribute](https://docs.espocrm.com/administration/formula/#entityattribute), but works on a fetched entity.
 
   `VALUE = attr(ENTITY, ATTRIBUTE)`
 
@@ -14,7 +14,7 @@ An attribute value of a fetched entity. Example:
 
 ### SetAttr
 
-Like [`entity\setAttribute`](https://docs.espocrm.com/administration/formula/#entitysetattribute), but works on a fetched entity.
+Like [entity\setAttribute](https://docs.espocrm.com/administration/formula/#entitysetattribute), but works on a fetched entity.
 
 `setAttr(ENTITY, ATTRIBUTE, VALUE);`
 
