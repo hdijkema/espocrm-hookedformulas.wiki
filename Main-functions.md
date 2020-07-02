@@ -84,4 +84,34 @@ Example:
 
 Clears the global configuration items cache. Call this in the formula of your Config entity, to make sure that if a user manually changes a configuration item value, values are retrieved from the database. Otherwise one could get inconsistent values. 
 
+## Logging
+
+### Log
+
+`Log('info|warning|error', MESSAGE-PART, ...)`
+
+Logs information to the EspoCRM Log (`$GLOBALS['log']`). This is for debugging purposes.
+
+### LogAdd
+
+`LogAdd(VARIABLE, [TYPE], MESSAGE-PART, ...)`
+
+TYPE = info|warning|error
+
+Logs information in a HTML format to the variable. This can be used e.g. to fill an HTML field (as provided by the [Scripts module](https://github.com/hdijkema/espocrm-scripts)).
+
+Example:
+
+```javascript
+// clear log variable
+LogAdd(log);
+// log something as 'info'
+LogAdd(log, 'Hi there!');
+// log something as other
+LogAdd(log, 'info', 'This is the', ' - ', 'info');
+LogAdd(log, 'warning', 'This is the', ' - ', 'warning');
+LogAdd(log, 'error', 'This is the', ' - ', 'error');
+```
+
+
 
