@@ -139,12 +139,31 @@ Runs the given scripts in the current formula context.
 Example:
 
 ```javascript
-$script = '$i = $i +1;logAdd(log, 'increasing value to ', $i)';
+$script = '$i = $i +1;logAdd(log, "increasing value to ", $i)';
 
 $i = 0;
 (...)
 Exec($script);
 (...)
 Exec($script);
+```
+
+## Loops
+
+### While
+
+`WHILE(CONDITION, BODY)`
+
+Executes BODY while CONDITION is true.
+
+Example:
+
+```javascript
+$i = 0;
+$n = array\length($array);
+while($i < $n, 
+  logAdd(log, 'i = ', $i, ', value=', array\at($i));
+  $i = $i + 1;
+);
 ```
 
