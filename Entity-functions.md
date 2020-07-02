@@ -19,19 +19,19 @@ while($i < $n,
 );
 ```
 
-### Entity\GetRelatedMany
+### Entity\GetRelated
 
-`LIST-OF-ENTITY = Entity\GetRelatedMany(ENTITY-TYPE, LINK, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
+`LIST-OF-ENTITY = Entity\GetRelated(ENTITY-TYPE, LINK, LIMIT, [ORDER_BY, ORDER, KEY1, VALUE1, KEY2, VALUE2 ...])`
 
 Example:
 
 ```javascript
 logAdd(log, 'info', 'Contact ', name, ' has following stores');
-$entities = Entity\GetRelatedMany('Contact', 'accounts', 100, 'lastName', 'asc', 'accountType=', 'store');
-$n = array\length($entities);
+$stores = Entity\GetRelated('Contact', 'accounts', 10000, 'lastName', 'asc', 'accountType=', 'store');
+$n = array\length($stores);
 $i = 0;
 while($i < $n,
-  $store = array\at($entities, $i);
+  $store = array\at($stores, $i);
   logAdd(log, 'info', 'Store - ', attr($store, 'name'));
   $i = $i + 1;
 );
