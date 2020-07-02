@@ -6,6 +6,6 @@ Fetches the document with id DOCUMENT_ID, or, if no document with that id exists
 
 The id of the attachment (ATTACHMENT_ID) is returned, or null, if something went wrong.
 
-Note! This function is dependent on PdfTk being installed on your system. See also mikehaertl\pdftk\Pdf.
+Note! This function is dependent on PdfTk being installed on your system. See also [mikehaertl\pdftk\Pdf](https://github.com/mikehaertl/php-pdftk).
 
 Example:
