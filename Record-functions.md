@@ -70,7 +70,7 @@ while($i < $n,
 <a name="n4"></a>
 ### Record\FetchManyHash
 
-`ARRAY OF HASHROW = Record\FetchMany(ENTITY_TYPE, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
+`ARRAY OF HASHROW = Record\FetchManyHash(ENTITY_TYPE, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
 
 HASHROW is a HASH of Attributes, as represented by ATTRIBUTES_TO_FETCH.
 
