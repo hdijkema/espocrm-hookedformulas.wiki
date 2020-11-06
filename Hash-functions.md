@@ -47,7 +47,7 @@ ifThen(Hash\Isset($h, 'not-in-hash'),
 $v = Hash\Get($h, 'key');
 ```
 
-### Hash\Usset
+### Hash\Unset
 
 `HASH_NEW = Hash\Usset(HASH, KEY)`
 
@@ -64,5 +64,20 @@ ifThen(Hash\Isset($h, 'key'),
 );
 $v = Hash\Get($h, 'key'); // returns an empty (null) value
 ```
+
+### Hash\Copy
+
+`HASH_NEW = Hash\Copy(HASH)`
+
+Copies the given hash to a new Hash. 
+
+Example:
+
+```javascript
+$h = Hash\New();
+$h = Hash\Set($h, 'key', 1);
+$nh= Hash\Copy($h);
+```
+
 
 
