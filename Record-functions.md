@@ -131,12 +131,12 @@ Note:
 * CONDITION_KEY == 'limit by', VALUE = MAX_RECORDS will limit the results to MAX_RECORDS.
 * CONDITION_KEY == 'use filter', VALUE = FILTER will use the given filter instead of condition keys, see [Record\FindRelatedMany documentation of EspoCRM for FILTER](https://docs.espocrm.com/administration/formula/#recordfindrelatedmany). 
 
-Returns an array of rows. See also the more convenient function [Record\FetchRelatedManyHash](#n6).
+Returns an array of rows has associative arrays (hashes). 
 
 Example:
 
 ```javascript
-$rows = record\fetchrelatedmany('Contact', id, 'stores', 'id, name, code', 'name', 'asc', 'code=', '33');
+$rows = record\fetchrelatedmanyhash('Contact', id, 'stores', 'id, name, code', 'name', 'asc', 'code=', '33');
 $n = array\length($rows);
 $i = 0;
 while($i < $n,
