@@ -84,7 +84,7 @@ Example:
 
 ```javascript
 $dt = datetime\yearAdd(datetime\now(), -1);
-$rows = record\fetchmany('Store', 'id, name, code', 'name', 'asc', 'lastMailed<', $dt);
+$rows = record\fetchManyHash('Store', 'id, name, code', 'name', 'asc', 'lastMailed<', $dt);
 $n = array\length($rows);
 $i = 0;
 while($i < $n,
