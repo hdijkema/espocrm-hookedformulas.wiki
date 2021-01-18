@@ -6,6 +6,7 @@
 * [String shorthands](#n4)
 * [Evaluating formulas](#n5)
 * [Loops](#n6)
+* [Converion between types](#n7)
 
 <a name="n1"></a>
 ## Entity related functions
@@ -178,4 +179,7 @@ while($i < $n,
   $i = $i + 1;
 );
 ```
+
+<a name="n7"></a>
+## Conversion between types
 
