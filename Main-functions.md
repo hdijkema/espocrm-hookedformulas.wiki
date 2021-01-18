@@ -183,3 +183,30 @@ while($i < $n,
 <a name="n7"></a>
 ## Conversion between types
 
+### toInt
+
+`$a = toInt($b)` 
+
+Converts $b to an integer value and type. If it is a string, e.g. `08` will convert to the integer value `8`. If it is a double, e.g. `10.2`, it will convert to the integer value `10`. 
+
+The resulting variable will be of type `integer`.
+
+### toDouble
+
+`$a = toDouble($b)` 
+
+Converts $b to a double value and type. If it is a string, e.g. `08.3` will convert to the double value `8.3`. If it is an integer, e.g. `10`, it will convert to the double value `10`. 
+
+The resulting variable will be of type `double`.
+
+### toString
+
+`$a = toString($b)` 
+
+Converts $b to a string value and type. If it is an integer, e.g. `8` will convert to the string value `"8"`. If it is a double, e.g. `10.2`, it will convert to the string value `"10.2"`. 
+
+The resulting variable will be of type `string`.
+
+
+
+
