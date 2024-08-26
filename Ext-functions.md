@@ -7,7 +7,7 @@ Htmlizes the template to a body, using the standard EspoCRM Htmlizer for the giv
 Example:
 
 ```javascript
-$contact = Entity\Get('Contact', contactId);  // fetch contact for related contact
+$contact = Entity\Get('Contact', $contactId);  // fetch contact for related contact
 $body = configGet('standard-email-for-alert-to-contact'); // fetch template mail
 $body = ext\htmlize($body, 'Contact', attr($contact, 'id')); // htmlize it.
 ```
