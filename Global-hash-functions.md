@@ -31,17 +31,24 @@ end:afterSave
 
 Gets a previously stored value. 
 
-### Global\Isset
+### Global\IsSet
 
-`BOOL = Global\Isset(KEY)`
+`BOOL = Global\IsSet(KEY)`
 
 Returns true if the key was set.
 
-### Global\Unset
+### Global\UnSet
 
-`Global\Usset(KEY)`
+`Global\UsSet(KEY)`
 
 Clears the key in the global store.
+
+### Global\Set
+
+`Global\Set(KEY, VALUE)`
+
+Sets key to value.
+
 
 
 
