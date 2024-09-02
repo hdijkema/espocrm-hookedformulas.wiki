@@ -14,12 +14,12 @@ begin:afterSave
   // we don't want to trigger another recalculation
 
   $key = string\concatenate('my-entity-guard-', id);
-  ifThenElse(Global\Isset($key),
+  ifThenElse(Global\IsSet($key),
      log('info', 'prevent recursion');
      ,
      Global\Set($key, true);
      record\recalculate('OtherEntity', 'year=', year);
-     Global\Unset($key);
+     Global\UnSet($key);
   );
  
 end:afterSave
