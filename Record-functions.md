@@ -8,7 +8,7 @@ These functions work on records and are convenient when one wants to create e.g.
 * [Record\FetchManyHash](#n4)
 * [Record\FetchRelatedMany](#n5)
 * [Record\FetchRelatedManyHash](#n6)
-
+* [Record\CountRel](#n7)
 
 <a name="n1"></a>
 ### Record\Recalculate
@@ -145,5 +145,14 @@ while($i < $n,
   $i = $i +1;
 );
 ```
+
+<a name="n7"></a>
+### Record\CountRel
+
+`COUNT = Record\CountRel(ENTITY_TYPE, ID, LINK, ATTRIBUTES_TO_FETCH, ORDER_BY, ORDER, [CONDITION_KEY1, VALUE1, ...])`
+
+Returns the number of related records.
+
+
 
 
